@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسئلة الملف الثاني</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .question-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+        .choice {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .choice:hover {
+            background-color: #e9ecef;
+        }
+        .choice.correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+            font-weight: bold;
+        }
+        .choice.wrong {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+            font-weight: bold;
+        }
+        .choice.disabled {
+            pointer-events: none;
+        }
+        .icon {
+            margin-left: 10px;
+            font-size: 1.2em;
+        }
+        .correct .icon::before {
+            content: "✔";
+            color: #28a745;
+        }
+        .wrong .icon::before {
+            content: "✖";
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>أسئلة الملف الثاني</h1>
+        <div class="question-block" id="q1">
+            <div class="question-text">س 1: صح أو خطأ   المرفق العام هو كل نشاط تقوم به جهة عامة ويؤدي الي اشباع حاجة خاصة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q2">
+            <div class="question-text">س 2: صح أو خطأ   ادارة المرفق العام مقتصرة عمي اشخاص القانون العام او الحكومة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q3">
+            <div class="question-text">س 3: صح أو خطأ   وفقا لسعيار رأس مال المشروع العام البج ان تملك الدولة نسبة التقل عن41 .%</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q4">
+            <div class="question-text">س 4: صح أو خطأ ادارة المرفق العام قج يقوم بيا اشخاص عاديون من القطاع الخاص</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q5">
+            <div class="question-text">س 5: صح أو خطأيمكن أن يحقق المرفق العام أرباحًا بذخط أال يخل بوظيفته الاجتماعية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q6">
+            <div class="question-text">س 6: صح أو خطأ : يذتخط في ال.سخفق العام أن يكون لو شخصية معنوية مستقلة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q7">
+            <div class="question-text">س 7: صح أو خطأ في عقد الالتزام .الجية الخاصة تدير المرفق مع دفع نسبة أرباح لمحكومة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q8">
+            <div class="question-text">س 8: صح أو خطأ يتميز المشروع العام عن الخاص بأدارتة السصمقة لمجولة او اجهزتها</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q9">
+            <div class="question-text">س 9: صح أو خطأ : تحقيق أرباح في المشروعات العامة يخل برف .ة العمومية ليا</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q10">
+            <div class="question-text">س 10: صح أو خطأ .المشاريع السمحقة بالمصالح الحكومية تتمتع باستقلال مالي وإداري</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q11">
+            <div class="question-text">س 11: صح أو خطأ توسع وظائف الدولة أدي الي التوسع في المشروعات العامة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q12">
+            <div class="question-text">س 12: صح أو خطأ ظهور المشروعات العامة كان نتيجة التطور الثوري فقط.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q13">
+            <div class="question-text">س 13: صح أو خطأ من أىجاف ا لسذخوعات العامة تحقيق الوظيفة الاجتماعية لمجولة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q14">
+            <div class="question-text">س 14: صح أو خطأ استقالل المشروعات العامة يقلل البيروقراطية ويزيد الكفاءة 15 -   صح أوخطأتسويل المشروعات المملوكة ملكية تامة لمجولة يكون ملحق بالموازنة العامة او مدتقل .عنها</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q15">
+            <div class="question-text">س 15: صح أو خطأتسويل المشروعات الغيخ مسموكة ملكية تامة لمجولة يتع عمي األسذ التي تحكع العسل .في المشروع الخاص</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q16">
+            <div class="question-text">س 16: تسويل المشروعات العامة يُعج أىع محجدات حخكة التشسية العامة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q17">
+            <div class="question-text">س 17: صح أو خطأ   التعج بشوك التشسية الرشاعية من افزل مرادر القروض لمسذخوعات العامة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q18">
+            <div class="question-text">س 18: صح أو خطأ يمكن تسويل.المشروعات العامة عن شخيق االقتخاض من المواطنين</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q19">
+            <div class="question-text">س 19: صح أوخطأ يمكن تسويل المشروعات العامة عن شخيق القروض الخارجية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q20">
+            <div class="question-text">س 20: صح أو خطأ يذسل التقييع الاجتماعي اآلثار غيخ السباشخة لمسذخوع سواء كانت إيجابية أو سمبية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q21">
+            <div class="question-text">س 21: صح أو خطأ : في التقييع الاجتماعي يدتخجم سعخ .الخصم المعبر عن معجل الفائدة البجيل</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q22">
+            <div class="question-text">س 22: صح أو خطأ   التقييع التجاري ييتع بالربحية الاجتماعية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q23">
+            <div class="question-text">س 23: صح أو خطأ   التقييع الاجتماعي يبحث في مجي مداىسة المشروع في تحقيق االىجاف التجارية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q24">
+            <div class="question-text">س 24: صح أو خطأ االعانات في التقييع الاجتماعي تعج ايخادات و تكاليف في ان وا حج.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q25">
+            <div class="question-text">س 25: صح أو خطأ االعانات في التقييع التجاري تجرج في جانب الايرادات.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q26">
+            <div class="question-text">س 26: صح أو خطأ   تحدب األسعار في التقييع الاجتماعي عمى أساس األسعار السوقية فقط</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q27">
+            <div class="question-text">س 27: صح أو  خطأ  : في التقييع التجاري يدتخجم سعخ الخصم الاجتماعي المعبر عن التكلفة الحكيكية لمسوارد المالية م غ وجية نطخ المجتمع . >(صح وخطأ السيد ترم)</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q28">
+            <div class="question-text">س 28: صح أو خطأ التقييع التجاري ييتع بالربحية التجارية أما التقييع الاجتماعي فيبحث في مجى مداىسة المشروع في تحقيق األىجاف الاجتماعية مثل زيادة معجل الشسو الاقتصادي وزيادة مدتوى العمالة، وزيادة الرادرات وتحديغ ميدان ا لسجفوعات، تحديغ توزيع الجخل.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q29">
+            <div class="question-text">س 29: المرفق العام هو كل نشاط تقوم به جية عامة ويؤدي إلى إشباع حاجة عامة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q30">
+            <div class="question-text">س 30: صح أو خطأ تخريز ميدانية رأسسالية أو استثسارية لمسذخوعات المملوكة ملكية تامة لمجولة إما أن تكون ملحقة بالموازنة العامة لمجولة، أو مستقلة عنها ، أما المشروعات العامة غيخ المملوكة ملكية تامة لمجولة فيتع التعامل معيا عمى نفذ األسذ التجارية التي تحكع العسل في المشروع.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q31">
+            <div class="question-text">س 31: صح أو خطأ   عشج خرع التجفقات الشقجية لموصول إلى الكيسة الحالية الرافية لمسذخوع في التقييع الاجتماعي يدتخجم سعخ الخصم المعبر عن معجل الفائدة البجيل أو الستوسط السخجح لتكمفة التمويل. أما في التقييع التجاري فيدتخجم سعخ الخصم الاجتماعي الحي يعبخ عن التكلفة الحكيكية لمسوارد المالية من وجية نطخ المجتمع.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q32">
+            <div class="question-text">س 32: صح أو خطأ   تحدب األسعار في التقييع الاجتماعي عمى أساس األسعار السوقية كأسعار عوامل اإل نتاج وأسعار الرخف. بيشسا في التقييع التجاري تحدب األسعار الاجتماعية لكي تعبخ عن التكلفة الحكيكية لمسوارد الاقتصادية في المجتمع التي قج تختمف عن األسعار السوقية ليا.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q33">
+            <div class="question-text">س 33: أن إدارة المرفق العام ال تقترخ بالزخورة عمى الدولة أو أشخاص القانون العام بل قج يقوم بيا أشخاص عاديون في القطاع الخاص.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q34">
+            <div class="question-text">س 34: صح أو خطأ وفقا لسعيار رأس مال المشروع العام ال بج أن تستمظ الدولة نسبة من رأس مال المشروع ال تقل عن51 من جسمتو% >ثانيا> اختر مابين االقهاس</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q35">
+            <div class="question-text">س 35: ............كل نشاط تقوم به جهة عامة بيجف اشباع حاجو عامة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-  السر</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q36">
+            <div class="question-text">س 36: ........المرفق العام الحي يجيخه أشخاص القانون .بحخية مع تجخل الدولة في وضع القوانيغ والخقابة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  العام</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  لا شئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q37">
+            <div class="question-text">س 37: .........من السخافق الي تديرىا الدولة وتديصخ عمييا سيصخه كاممة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  مخفق العجالة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q38">
+            <div class="question-text">س 38: .......يجب أن تستمظ الدولة نسبة من رأس مال الذخكة العامة السداىسة ال تقل عن</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  50 %</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-  95 %</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  60                      ء% - 100 %</span>
+            </div>
+        </div>
+        <div class="question-block" id="q39">
+            <div class="question-text">س 39: .........من المشروعات العامة لو ذاتيتو وشخصية القانونية الخاصة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  الذخكات السداىسة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q40">
+            <div class="question-text">س 40: الدولة تتشازل عن السمكية اواالدارة ا ........وكمييسا تشازال غيخ نيائي في المشروع العام</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  كسؤسدة عامة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q41">
+            <div class="question-text">س 41: .المشروعات العامة مصالبة بأن تكون بجيالً لمقصاع الخاص ألنة.......لكيادة عسمية التشسية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  غيخ مؤى</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  غيخ مدتعج</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q42">
+            <div class="question-text">س 42: .التمويل من ..............ويمعب الجور الخئيدي لتسويل المشروعات العامة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q43">
+            <div class="question-text">س 43: من مرادر التمويل غيخ السباشخة لمسذخو عات العامة...........</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  السداعجات االستثائية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q44">
+            <div class="question-text">س 44: .ييتع التقييع ...............بسجى مداىسة المشروع في رفع معجل الشسو األقترادي</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  التجاري</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الثقافي</span>
+            </div>
+        </div>
+        <div class="question-block" id="q45">
+            <div class="question-text">س 45: .يخكد التقييع ...........فقط عمى السشافع والتكاليف الشقجية السباشخة السمسوسة لمسذخوع</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الثقافي</span>
+            </div>
+        </div>
+        <div class="question-block" id="q46">
+            <div class="question-text">س 46: ارتفاع السدتوى الرحي أو البيئي أو الثقافي في السجت.سع يعد مثاالً .....الغيخ مباشخة لمسذخوع</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  لمتكاليف</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q47">
+            <div class="question-text">س 47: .يدتخجم في التقييع .........سعخ الخصم المعبر عن معجل الفائدة البجيل >اوال> صح والخطأ</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  الاجتماعي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-  الد</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق (>الجزء الثاني السذروعات الاستثمارية ودراسة الجدوي الاقتصادية)</span>
+            </div>
+        </div>
+        <div class="question-block" id="q48">
+            <div class="question-text">س 48: صح او خطأ المشروع الاستثماري هو وحجة استثسارية تدتخجم مجسوعة من الموارد الاقتصادية بيجف إنتاج السلع و الخدمات.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q49">
+            <div class="question-text">س 49: صح او خطأ اختالف أىجافالمشروعات الاستثمارية أدي الي تعجد انواعيا</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q50">
+            <div class="question-text">س 50: صح او خطأ   يقترخ تشفيح المشروعات الاستثمارية الاقتصادية عمي مدتثسخيغ من القطاع الخاص .الوششي فقط</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q51">
+            <div class="question-text">س 51: صح او خطأ ييجف المشروع الاستثماري الاقتصادي إلى تعطيع الربحية فقط من وجية نطخ السدتثسخ.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q52">
+            <div class="question-text">س 52: صح او خطأ السذ خوعات الاستثمارية بالوحجات الحكومية تقجم خجماتيا لمسواششيغ بالسجان او بدعخ رمدي أقل من التكلفة.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q53">
+            <div class="question-text">س 53: صح او خطأ يحقق المشروع الاستثماري الاقتصادي من وجية نطخ السدتثسخ األىجاف االستخاتيجية لمجولة .</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q54">
+            <div class="question-text">س 54: صح او خطأ الدعخ الاجتماعي هو السشاسب إلمكانيات أغمب أفخاد المجتمع خروصً ا محجودي الجخل.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q55">
+            <div class="question-text">س 55: صح او خطأ التعميع الحكومي والسدتذفيات الحكومية تعتبخ أمثمة عمى الدعخ الاجتماعي</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q56">
+            <div class="question-text">س 56: صح او خطأ من االىجاف السياسية لمسذخوعات الاقتصادية الاجتماعية تقوية القجرات الجفاعية .لمجولة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q57">
+            <div class="question-text">س 57: صح او خطأ المشروع الحي ال يحقق أىجافًا اقت رادية يُعج مجمخا لالقتراد القومي.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q58">
+            <div class="question-text">س 58: صح او خطأ  تعسيق الترشيع السحمي لمخامات السحمية من األ ىجاف الاجتماعية ل مسذخوعات .الاستثمارية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q59">
+            <div class="question-text">س 59: صح او خطأ القزاء عمي البصالة من االىجف الاجتماعية لمسذخوع الاقتصادي الاجتماعي</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q60">
+            <div class="question-text">س 60: صح او خطأ  األىجاف التكشولوجهة أصبحت ذات أولوية فقط ف ي الجول السقجمو فقط .</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q61">
+            <div class="question-text">س 61: صح او خطأ  دراسة الججوى تشاقر الجوانب اإليجابية فقط لمسذخوع</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q62">
+            <div class="question-text">س 62: صح او خطأ تداعج دراسة الججوى في تجشب السخاشخ السحتسمة التي يمكن أن تواجو المشروع.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q63">
+            <div class="question-text">س 63: صح او خطأ   تعبخ دراسة الججوي عن شسوحات وأمال مدتقبمية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q64">
+            <div class="question-text">س 64: صح او خطأ يمكن تعجيل دراسة الججوى وفقًا لستصمبات السوق وتغيخاتو السدتسخة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q65">
+            <div class="question-text">س 65: صح او خطأ من خرائز دراسة الججوى أنيا تخاعي الطخوف السكانية والدمشية لمسذخوع. >ثانيا> اسئمة االختياري</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q66">
+            <div class="question-text">س 66: . ييجف المشروع الاستثماري ..................الي تحقيق الخبح</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-  األ</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q67">
+            <div class="question-text">س 67: يمكن ترشيف انواع المشروعات الاقتصادية من زواية اىجاف ىحة المشروعات الي مذخوعات :استثسارية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q68">
+            <div class="question-text">س 68: ............تدسي المشروعات  ذات البعج الاجتماعي بالمشروع الاستثماري</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  الاقتصادي   ب– الاجتماعي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q69">
+            <div class="question-text">س 69: الدعخ..... لمدمعة او الخجمة هو الدعخ الحي يكون اما اقل من التكلفة او يغصييا فق ط دون تحقيق .ربح</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q70">
+            <div class="question-text">س 70: زياده الرادرات وتخفيس الواردات وتحديغ اوضاع السيدان التجاري من األىجاف:</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  الدياسو           ب -التكشولوجي              ة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-  الاقتصادية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الاجتماعية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q71">
+            <div class="question-text">س 71: زيادة القجرة االمشية وتعديد القجرات التفاوضية لمجولة من االىجاف...لمسذخوعات الاقتصادية .الاجتماعية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  الاجتماعية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  التكشولوجية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q72">
+            <div class="question-text">س 72: تُعج األىجاف........ ذات األولوية الكبخى ألصحاب المشروع والسسوليغ والدولة أ- الاجتماعية           ب- السياسية  ج-   الاقتصادية  ء- التكشولوجية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q73">
+            <div class="question-text">س 73: يعد زيادة جودة االنتاج وخفس التكاليف وبالتالي زيادة الربحية من االىجاف.... لمسذخوع .الاستثماري</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  اال</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  السياسية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  التكشهلهجية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q74">
+            <div class="question-text">س 74: ...... ،يتع إعجادىا في السخحمة األولى من المشروع وتعج عسمية تحميل شاممة لجسيع الجوانب الحاسسة لشجاح المشروع.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  الجراسة المالية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  لا شئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q75">
+            <div class="question-text">س 75: ........... عشج البجء في اشالق مذخوع  تداعج دراسة الججوي في التعخف عمي</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  التكشولوجيا الستاحة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q76">
+            <div class="question-text">س 76: تداعج دراسة الججوى في مشاقذة التحميل ..... لمسذخوع بجقة، مع تزسيغ القوائع ال سالية التخاذ القخار.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  التسويقي</span>
+            </div>
+        </div>
+        <div class="question-block" id="q77">
+            <div class="question-text">س 77: لكي تكون دراسو الججوى احتخافيو يجب أن تعتسج ع مي معمومات : >اوال> صح وخطأ</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-  دقيقه ومهثق</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج- مخترخه</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الشي مسا سبق )(الدراسة التسهيدية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q78">
+            <div class="question-text">س 78: صح أو خطأ .اكتذاف سمعة ججيجة مخبحة يُعج الخصوة األولى لشجاح أي مذخوع ججيج</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q79">
+            <div class="question-text">س 79: صح أو خطأمن معاييخ اختيار سمعة ججيجة ان تخجم حاجة غيخ مخجومة حاليا</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q80">
+            <div class="question-text">س 80: صح أو خطأ الحاجة لدمعة ججيجة تطيخ حتى في حالة عجم وجود من يدتصيع إنتاجيا.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q81">
+            <div class="question-text">س 81: صح أو خطأ  من معاييخ اختيار سمعة ججيجة أن يكون العخض في السوق أكبخ من الصمب عمييا</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q82">
+            <div class="question-text">س 82: صح أو خطأ  يمكن لمدمعة أن تحقق الشجاح حتى إذا كان العجد بيغ العخض والصمب مؤقتًا</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q83">
+            <div class="question-text">س 83: صح أو خطأ عشج البحث عن حاجة ججيجة، يمكن اكتذاف حاجة فخعية تشذأ عن حاجة أصمية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q84">
+            <div class="question-text">س 84: .دراسة االتجاىات الديموغرافية لمدكان تداعج في التشبؤ بحاجات الأسواق من السلع</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q85">
+            <div class="question-text">س 85: صح أو خطأ   تغيخ الطخوف الاقتصادية اليداعج في خمق حاجات ججيجة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q86">
+            <div class="question-text">س 86: حجوث تغيخ في الكيع الاجتماعية لجولة ما يشبع عشو حاجات ججيجة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q87">
+            <div class="question-text">س 87: صح أو  أ خظ  .: ترجيخ السواد الخام السحمية لمخارج بجالً من ترشيعيا يحقق فائجة اقترادية أكبخ</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q88">
+            <div class="question-text">س 88: صح أو خطأ .دراسة السيارات الخاصة ألفخاد المجتمع تداعج رجل األعسال في ابتكار سمع ججيجة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q89">
+            <div class="question-text">س 89: صح أو خطأالتعخف عمي استخجامات ججيجة لمدمعة يداعج في خمق فخص ججيجة لألعسال</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q90">
+            <div class="question-text">س 90: صح أو خطأ عشج دراسة حجم مبيعات السوق الحالية يتع االعتساد فقط عمى عجد العسالء السحتسميغ.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q91">
+            <div class="question-text">س 91: صح أو خطأيجب أن تدسح تكمفة إنتاج وتوزيع السلعة الججيجة بتحقيق ربح مقبول</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q92">
+            <div class="question-text">س 92: صح أو خطأ ًتعج الجراسة التسييجية لمججوى مكمفة وتدتغخق وقتًا شويال .</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q93">
+            <div class="question-text">س 93: صح أو خطأ  وصف السلعة يذسل الخرائز الخئيدية ليا دون دراسة البجائل أو السلع السكسمة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q94">
+            <div class="question-text">س 94: صح أو خطأوصف السوق يجب أن يتزسغ السوق الحالية والستوقعة وشبيعة المنافسة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q95">
+            <div class="question-text">س 95: صح أوخطأيشبغي أن تتزسغ الجراسة التسييجية تقجيخا ألرباح الذخكات المنافسة السشتجة لدمع مذابية. ثاني>ا>أسئمة االختياري</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q96">
+            <div class="question-text">س 96: ..........يمكن لمدمعة الججيجة أن تشافذ السلع الحالية  في السوق اذا كانت ذات</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  مطيخ أفزل</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q97">
+            <div class="question-text">س 97: .........السدايا التكاليفية في اإلنتاج تؤدي إلى في سعخ السلعة الججيجة.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  ارتفاع</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q98">
+            <div class="question-text">س 98: ......... عشج البحث عن حاجة ججيجة، قج تكون الحاجة موجودة بالفعل ولكغ يتع تمبيتيا بكفاءة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q99">
+            <div class="question-text">س 99: ...........أفزل نقصة بجاية لمبحث عن أفكار السلع الججيجة ىي دراسة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  السلع السدتوردة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q100">
+            <div class="question-text">س 100: ............. يعتبخ انتاج السلع السدتوردة محميًا امخ</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  ألشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q101">
+            <div class="question-text">س 101: يمكن استخجام.........في استثارة أفكار عن ابتكارات سمعية تخجم حاجات لع يشتبه إلييا جسيور السدتيمكيغ بعج.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  قوائع الترجيخ</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  قهائم الرشاعة</span>
+            </div>
+        </div>
+        <div class="question-block" id="q102">
+            <div class="question-text">س 102: استبعاد األفكار التي فخص نجاحيا معجومة وتختيب األفكار الستبكية حدب أىسيتيا يعخف بـ ........</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الترفيات الكسية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q103">
+            <div class="question-text">س 103: يعد من أسباب فذل السلع الججيجة ...............</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  انحفاض تكمفتيا</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  توسع سوقيا</span>
+            </div>
+        </div>
+        <div class="question-block" id="q104">
+            <div class="question-text">س 104: عشج التختيب السقارن لألفكار الستبكية لمدمع الججيجة يتع التقييع بشاءً عمى:</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  التكلفة والسخاشخ</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q105">
+            <div class="question-text">س 105: أي من العوامل التا........لية يؤثخ عمى حجم السبيعات في السوق الحالية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q106">
+            <div class="question-text">س 106: اي مسا يمي يعد من مؤشخات نسو السوق ًمدتكبال............</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q107">
+            <div class="question-text">س 107: ........العشرخ الجوىخي الحي يفخق بيغ رجال األعسال هو</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  حجم رأس السال</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  ألشي مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q108">
+            <div class="question-text">س 108: :أي مسا يمي يعد من عشاصخ الجراسة التسييجية لمججوي</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  وصف الدم</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  تقجيخات التكلفة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q109">
+            <div class="question-text">س 109: .......... ىي مجخد وسيمة لمترفية واالنتقاء وال تتزسغ العسق السوجود في دراسة الججوى التفريمية. >اوال>صح وخطأ</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  ا لجراسة الفنية )( الدراسة البيئية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q110">
+            <div class="question-text">س 110: صح أو خطأ دراسة الججوي البيئية اول دراسة تفريمية لمسذخوع</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q111">
+            <div class="question-text">س 111: صح أو خطأ   تقترخ الجراسة البيئية عمى معخفة اآلثار السلبية لمسذخوع فقط</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q112">
+            <div class="question-text">س 112: صح أو خطأ توجج عالقة بيغ البيئة والشطع الاقتصادية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q113">
+            <div class="question-text">س 113: صح أو خطأ  ال يتختب عمى الشطام الخأسسالي أي مذكالت بيئية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q114">
+            <div class="question-text">س 114: صح أو خطأ سعي المشروع الخأسسالي لتحقيق الخبح أدي إلى استشداف الموارد الحخة.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q115">
+            <div class="question-text">س 115: صح أو خطأ سيصخة فكخة الربحية عمي أسموب الانتاج خمق نسط استيالكي يتالئع مع مشتجات ىحا .االسموب تكشولوجيا</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q116">
+            <div class="question-text">س 116: صح أو خطأ الذخكات ا الحتكارية تدتغل البيئة لمتخمز من الشفايات.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q117">
+            <div class="question-text">س 117: صح أو خطأ  اداء االقتراد الخأسسالي من خالل جياز السوق اليدبب مذكالت بيئية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q118">
+            <div class="question-text">س 118: صح أو خطأ سيخ الشطام الخأسسالي من خالل جياز السوق خمق الية االعتجاء السدتسخ عمي البيئة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q119">
+            <div class="question-text">س 119: صح أو خطأ : فذل السوق في تشسية الموارد ال بيئية يعشي الشفقات الاجتماعية تقل عن الشفقات . الخاصة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q120">
+            <div class="question-text">س 120: صح أو خطأ   تؤكج نطخية توازن السواد ان الشطام الاقتصادي يقترخفقط عمي االنتاج واالستيالك</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q121">
+            <div class="question-text">س 121: صح أو خطأ   السمكية الفخدية لوسائل االنتاج جعمت ىجف االنتاج تمبية حاجات المجتمع</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q122">
+            <div class="question-text">س 122: صح أو خطأ مذخوعات الق ائسة البيزاء يمكن السوافقة عمييا دون إجخاء دراسات تفريمية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q123">
+            <div class="question-text">س 123: صح أو خطأمذخوعات القائسة الخمادية تحتاج60 .يوم لمسوافقة عمييا لسا ليا من اثار سمبية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q124">
+            <div class="question-text">س 124: صح أو خطأ  مذخوعات القائسة البيزاء تحتاج60 يوم لمسوافقة عمييا لسا ليا من اثار سمبية.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q125">
+            <div class="question-text">س 125: صح أو خطأ تشت يي عسمية تقييع مذخوعات القائسة الدوداء بالخفس دائسًا.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q126">
+            <div class="question-text">س 126: صح أو خطأ المشروع قج يؤثخ عمى البيئة الاستثمارية بذكل إيجابي أو سمبي</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q127">
+            <div class="question-text">س 127: صح أو خطأ اتباع الدياسات الاقتصادية الكمية يوفخ موارد مالية تدتخجم في مجال حساية البيئة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q128">
+            <div class="question-text">س 128: صح أو خطأ إعادة التجويخ ىي ا.ستخجاع وتحويل السواد السبجدة الي سمع ججيجة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q129">
+            <div class="question-text">س 129: صح أو خطأ تيجف التكشولوجيا الشطيفة لتقميل االنبعاثات السموثة ألدنى حج مسكغ</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q130">
+            <div class="question-text">س 130: صح أو خطأ  التخکد الرشاعي في السشاشق الحزخية ال يدبب أي أضخار بيئية ثانيا> األختياري</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q131">
+            <div class="question-text">س 131: ... يتختب عمي الخرائز الخئيدية لمشطام ......بعس السذكالت البيئية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  السختمط</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  ألشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q132">
+            <div class="question-text">س 132: .............من خرائز الشطام الخأسسالي</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب- جياز السوق</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  السمكية الفخدية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q133">
+            <div class="question-text">س 133: .........العالقة بيغ البيئة والمشروع ىي عالقة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  من جانب واحج</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  ايجابية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q134">
+            <div class="question-text">س 134: في حالة وجود آثار بيئية ضارة ال يمكن معالجتيا فإن القخار األفزل هو:</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  تأجيل المشروع</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  رفض السذروع</span>
+            </div>
+        </div>
+        <div class="question-block" id="q135">
+            <div class="question-text">س 135: .مذخوعات القائسة.......ذات اثار بيئية ضئيمة يمكن معالجتيا</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  الخمادية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الحسخاء</span>
+            </div>
+        </div>
+        <div class="question-block" id="q136">
+            <div class="question-text">س 136: مذخوعات ............. القائسة التي قج تحجث آثارًا بيئية امة ى .</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  الدوداء</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الحسخاء</span>
+            </div>
+        </div>
+        <div class="question-block" id="q137">
+            <div class="question-text">س 137: مذخوعات ............. القائسة التي تتصمب إجخاء تقييع كامل لألثخ البيئي.ة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الحسخاء</span>
+            </div>
+        </div>
+        <div class="question-block" id="q138">
+            <div class="question-text">س 138: ......... هو مجسوعة من األشخ القانونية والاقتصادية والاجتماعية التي تؤثخ عمى االستثسار.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  السشاخ القانوني</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q139">
+            <div class="question-text">س 139: أسموب .........في ادارة الموارد البيئية يرمح لمتصبيق بفعالية. >اوال>صح وخطأ</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق )(الدراسة التدهيكية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q140">
+            <div class="question-text">س 140: صح او خطأ تيجف دراسة السوق إلى التعخف عمى حجم الصمب والعخض والفجوة التدويكية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q141">
+            <div class="question-text">س 141: صح  او خطأ من شخق تقجيخ الصمب التاريخي لم سذخوع تقجيخ الكسيات السدتيمكةفي الساضي</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q142">
+            <div class="question-text">س 142: من شخق التشبؤ بالصمب شخيقة السدح السيجاني وشخيقة دلفي</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q143">
+            <div class="question-text">س 143: صح او خطأ    تعتسج شخيقة دلفي عمي استبيانات يتع ممؤىا عن شخيق التميفون او البخيج االلكتخوني</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q144">
+            <div class="question-text">س 144: صح او خطأ شخيقة السدح السيجاني تعتسج عمى استصال ع آراء الخبخاء لمتشبؤ بالصمب.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q145">
+            <div class="question-text">س 145: صح أو خطأ بحوث التدويق ليدت مجخد عسمية جسع بيانات واحراءات</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q146">
+            <div class="question-text">س 146: صح أو خطأ   بحوث التدويق عسمية خاصة باألكاديسييغ فقط</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q147">
+            <div class="question-text">س 147: صح أو خطأ من خخافات بحوث التدويق انيا عسمية مكمفة لمناية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q148">
+            <div class="question-text">س 148: صح أو خطأ بحوث التدويق تذتت األذىان من السعمومات الكثيخة.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q149">
+            <div class="question-text">س 149: صح أو خطأ بحوث التدويق ليدت في حج ذاتيا ضسانو لشجاح االستخاتجيات الترج يخية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q150">
+            <div class="question-text">س 150: تداعج بحوث ال ت ي دو ق في التعخف عمي افزل اسموب لتقجيع السشتج.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q151">
+            <div class="question-text">س 151: صح  أم خطأ إىسال دراسة السوق من األسباب التي تسشع الذخكات من اتخاذ قخار سميع</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q152">
+            <div class="question-text">س 152: صح  أم خطأ :يمكن الحرول عمى بيانات البحث السكتبي من الرحف والسجالت.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q153">
+            <div class="question-text">س 153: صح أو خطأ  يعتسج البحث السكتبي عمى بيانات أولية يتع جسعيا من السدتيمك يغ او العسالء.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q154">
+            <div class="question-text">س 154: صح أو خطأ  البحث السكتبي عسمية مكمفة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q155">
+            <div class="question-text">س 155: السؤسدات الوششية لتشسية الرادرات من السرادر االساسية لمبيانات الثانوية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q156">
+            <div class="question-text">س 156: صح أو خطأ البحث في الأسواق السحمية يُعج بحثًا ميجانيًا.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q157">
+            <div class="question-text">س 157: صح  أو خطأ زيارة الستاجخ تعج من شخق تشفيح البحث السيجاني</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q158">
+            <div class="question-text">س 158: صح أو خطأ  عشج اكتذاف فخصة تدويكية اليذتخط اتفاقيا مع اىجاف الذخكة و مواردى ا. ثانيا- اختر ما بين >األقهاس</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q159">
+            <div class="question-text">س 159: دراسة الججوى ..........تدسح بتحجيج حجم وقيسة مشتجات المشروع خالل فتخة مقبمة.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  الفنية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  المالية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q160">
+            <div class="question-text">س 160: ..........ىي عسمية جسع السعمومات عن الأسواق وتحميميا وتفديخ الشتائج لسد.اعجة صشاع القخار</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  ألشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q161">
+            <div class="question-text">س 161: تخكد البحوث األكاديسية في التدويق....... عمى دراسة سموك السدتيمكيغ في الجول السختمفة.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q162">
+            <div class="question-text">س 162: تخكد......... عمى السذكالت التصبيكية الستعمقة بالسشتجات وتدويقيا مثل األسعار وقشوات التوزيع والحسالت التخويجية.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  البحوث األكاديسية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  ألشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q163">
+            <div class="question-text">س 163: بحوث التدويق تد:اعج في تجشب</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  التكاليف السختفعة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q164">
+            <div class="question-text">س 164: ........ تجفع الذخكات لمعدوف عن بحوث السوق وبالتالي الوقوع في مخاشخ تجخبة السوق الخارجي.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  زيادة الصمب</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  التكاليف السرتفعة</span>
+            </div>
+        </div>
+        <div class="question-block" id="q165">
+            <div class="question-text">س 165: ................من انواع بحوث التدويق</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  وصفية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  سببية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q166">
+            <div class="question-text">س 166: .............تعتسج اساسا عمي جسع البيانات عن العوامل السؤثخة في الصمب</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  البحوث االستكذافي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-  الشساذج الدببية</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q167">
+            <div class="question-text">س 167: ...........من افزل اساليب البحث باعتباره الخصوة االولي في عسمية تقييع االسواق السدتيجفة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  البحث السيجاني</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء- الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q168">
+            <div class="question-text">س 168: من............عيوب البحث السكتبي</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  تقادم البيانات</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q169">
+            <div class="question-text">س 169: :السخكد اليولشجي لتشسية صادرات الجول الشامية ومخكد التجارة الجولي بجيشيف من اساليب البحث</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q170">
+            <div class="question-text">س 170: ......... هو أسموب تجسيع بيانات أولية باستخجام السقابالت ومخاجعة السحالت والستاجخ .والسشتجات</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  البحث السكتبي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q171">
+            <div class="question-text">س 171: ..........من عي.وبه ارتفاع تكاليفو واستغخاقو لوقت اشول</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q172">
+            <div class="question-text">س 172: .اي مسا يمي يعد من اىع مرادر السعمومات في اشار عسمية البحث السيجاني</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  الدفارات</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-  الس</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  السجالت والجخائج</span>
+            </div>
+        </div>
+        <div class="question-block" id="q173">
+            <div class="question-text">س 173: .البحث....... يتع عن شخيق مدتذار محمي</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  السكتبي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  االكاديسي</span>
+            </div>
+        </div>
+        <div class="question-block" id="q174">
+            <div class="question-text">س 174: ......... ىي حاجو غيخ مذبعة لجي السدتيمظ  من مشتج او مادة خام او سمعة وسيص.ة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  العخض</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق (مدائل الدراسة التدهيكية)</span>
+            </div>
+        </div>
+        <div class="question-block" id="q175">
+            <div class="question-text">س 175: الفجوة التدويكية = الصاقة اإلجسالية االستيعابية- حجم االستيالك الحالي.</div>
+        </div>
+        <div class="question-block" id="q176">
+            <div class="question-text">س 176: الصاقة اإلجسالية االستيعابية = عجد السذتخيغ السحتسميغ ×متوس ط الكسيات × متوسط األسعار.</div>
+        </div>
+        <div class="question-block" id="q177">
+            <div class="question-text">س 177: (الواردات+ قيسة االستيالك الحالي= قيسة اإلنتاج الحالي- (مخدون+ )الرادرات أول السجة- .)مخدون آخخ السجة ( تصبيق رقع1 :) >اوال></div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  ( عمى فخض أن الصاقة االستيعابية اإلجسالية لمدوق من مشتج ما كانت14 مميون جشيو)، وكان حجم االستيالك ا( لحالي ليحا السشتج10 مميون جشيو). أوجج قيسة الفجوة التدويكية ليحا السشتج؟ الحل: الفجهة التدهيكية = الظاقة اإلجسالية االستيعابية- [/#365f91] حجم االستهالك الحالي. [/#365f91] = الفجوة التدويكية14 مميون- 10 = مميون4 مميون جشيو.</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  عمساً بأن حجم االستيالك الحالي ألحج السشتجات( كان20 مميون جشيو)، والفجوة ( التدويكية ليحا السشتج ىي5 مميون جشيو). أوجج قيسة الصاقة االستيعابية اإلجسالية لمدوق؟ الحل:   حجم االستهالك الحالي+ قيسة الظاقة االستيعابية اإلجسالية = الفجهة التدهيكية [/#002060] . [/#002060] = قيسة الصاقة االستيعابية5 + مميون20 مميون. /قيسة الص = اقة االستيعابية25 .مميون جشيو ( تصبيق رقع2 :) عمى فخض أن الصاقة االستيعابية ألحج السشتجات450 مميون جشيو، ومتوسط الكسيات ( 3 ( )، ومتوسط األسعار25). أوجج عجد السذتخيغ السحتسميغ؟ :الحل   الظاقة اإلجسالية االستيعابية = عدد السذترين السحتسمين × [/#002060] متهسط الكسيات× [/#002060] متهسط [/#002060] األسعار [/#002060]   . [/#002060] 894 = ? × 7 × 69 894 = ? × ;9 عدد السذترين السحتسمين = 450 / 75 = : ( تصبيق رقع3 .) عمى فخض أن قيسة االستيالك الحالي29 ( مميون، والواردات10 ( مميون)، والرادرات2 مميون)، و مخدون أول السجة3 مميون، ومخدون آخخ السجة2 مميون. أوجج قيسة اإلنتاج الحالي؟ :الحل   (الواردات+ قيسة االستيالك الحالي= قيسة اإلنتاج الحالي- [/#002060] (مخدون أول السجة+ )الرادرات [/#002060] - [/#002060] .)مخدون آخخ السجة [/#002060] 6= = ? + ( 54 - 6 ) + ( 7 - 6 ) 6= = ? + < + 5 6= = ? + = =قيسة اإلنتاج الحالي 6= – = = 64 مميهن جشية  . (الدراسة الفنية)</span>
+            </div>
+        </div>
+        <div class="question-block" id="q178">
+            <div class="question-text">س 178: صح أوخطأ تعتبخ الجراسة الفنية ىي الرياغة الكاممة لكيان المشروع السادي السدمع إنذاؤه</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q179">
+            <div class="question-text">س 179: صح أو خطأ   تقترخ الجراسة الفنية فقط عمى تحجيج الصاقة اإلنتاجية لمسذخوع.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q180">
+            <div class="question-text">س 180: تذسل الجراسة الفنية اختيار السوقع واإلنذاءات وتحجيج السواد الخام الالزمة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q181">
+            <div class="question-text">س 181: صح أو خطأ   اليذتخط ان يكون حجم الصاقة الانتاجية متفق مع الجراسة التدويكية لمسذخوع</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q182">
+            <div class="question-text">س 182: صح أوخطأ تحميل التعادل يدتخجم لتحجيج أقل مدت وى إنتاج يمكن لمسذخوع تحكيقو دون خدائخ.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q183">
+            <div class="question-text">س 183: صح أوخطأ نقصة التعادل ىي التي يتداوى عشجىا اإليخاد الكمي مع التكاليف الكمية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q184">
+            <div class="question-text">س 184: صح أوخطأ اذا كان االنتاج وفقا لمجراسة التدو ي كية اقل من حجم التعادل فالمشروع يكون مخفوضً ا.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q185">
+            <div class="question-text">س 185: قرور الموارد المالية لجي السدتثسخ يؤثخ مباشخة عمي اختياره بيغ الصاقات االنتاجية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q186">
+            <div class="question-text">س 186: في الجول الشامية يفزل اختيار االحجام الزخسة من الصاقات االنتاجية</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q187">
+            <div class="question-text">س 187: صح أو خطأ  في السوق كبيخ الحجم يفزل اختيار شاقات إنتاجية صغيخة فقط</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q188">
+            <div class="question-text">س 188: صح أو خطأ   السوق السحجود يدسح بحخية كبيخة في اخت يار الصاقات اإلنتاجية الكبيخة.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q189">
+            <div class="question-text">س 189: ال قيود فشية تؤثخ عمي حجم الصاقة االنتاجية بحيث التقل عن حجم معيغ.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q190">
+            <div class="question-text">س 190: صح أوخطأ يجب استبعاد األساليب الغيخة مالئسا فشيا من االماليب االنتاجية الستاحو.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q191">
+            <div class="question-text">س 191: صح أو خطأ :ال يتع استبعاد األساليب اإلنتاجية الغيخ مال ئسة ل مطخوف البيئية أو الاقتصادية.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q192">
+            <div class="question-text">س 192: صح أوخطأ يجب دراسة اآلثار اإليجابية والسلبية لكل بجيل إنتاجي .ومجي اتفاقو مع القيود القومية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q193">
+            <div class="question-text">س 193: صح أو خطأ يذتخط مالئسة الفشون االنتاجية لطخوف الجول الشامية</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q194">
+            <div class="question-text">س 194: صح أو خطأ : تفزل الفشون االنتاجية التي تصمب كسيات كبيخة من م.دتمدمات الانتاج السدتورده</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q195">
+            <div class="question-text">س 195: تدداد أىسية تقييع الفشون اإلنتاجية من حيث الجودة خاصة في الرشاعات الترجيخية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q196">
+            <div class="question-text">س 196: يجب أن تتوافق الفشون اإلنتاجية في الجوده مع السواصفات الفنية السحمية والعالسية.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q197">
+            <div class="question-text">س 197: يجب اختيار األساليب الانتاجية التي تحقق اعمي قجر من االمان في التذغيل</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q198">
+            <div class="question-text">س 198: صح أو خطأ توصيف العسميات االنتاجية في شكل خخائط ورسومات يداعج في تجشب السذاكل</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q199">
+            <div class="question-text">س 199: صح أو  خطأ  : اختيار موقع المشروع ال يؤثخ عمى نجاح المشروع أو فذمو.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q200">
+            <div class="question-text">س 200: صح :أو خصـأ القخب من الأسواق ومخاكد توزيع السشتجات من العوامل السؤثخة في اختيار السوقع.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q201">
+            <div class="question-text">س 201: صح :أو خصـأ الطخوف السشاخية مثل الحخارة والخشوبة قج تؤثخ عمى اختيار السوقع.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q202">
+            <div class="question-text">س 202: صح أو  خطأ  : ال تؤثخ القوانيغ السحمية والزخيبية عمى قخار اختيار السوقع.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q203">
+            <div class="question-text">س 203: صح :أو خصـأ قج يتع اختيار السوقع بشاءً عمى مجخالت العسمية اإلنت اجية فقط مثل السواد الخام والعمالة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q204">
+            <div class="question-text">س 204: صح :أو خصـأ قج يتع اختيار السوقع بشاءً عمى مخخجات العسمية اإلنتاجية مثل القخب من الأسواق.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q205">
+            <div class="question-text">س 205: صح أو خطأ   يعد األستثسار السبجئي من تكاليف التذغيل</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q206">
+            <div class="question-text">س 206: صح أو خطأ عشج تقجيخ االستثسارات الثابتو يجب االعتساد عمي االسعار ا لدوقية الستوقعو.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q207">
+            <div class="question-text">س 207: صح أو خطأ االستثسارات الثابتة السمسوسة تذسل تكاليف األرض والسباني واآلالت والسعجات</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q208">
+            <div class="question-text">س 208: صح أو خطأ تكاليف تجريب العمالة تعج من االستثسارات الثابتة غيخ السمسوسة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q209">
+            <div class="question-text">س 209: صح أو خطأ   فوائج القروض شويمة األجل أثشاء فتخة اإلنذاء تعتبخ من التكا ليف التذغيمية.</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q210">
+            <div class="question-text">س 210: صح أو خطأ تقجيخ االحتباجات الدشوية من السواد الخام و اجور العمالة من تكال ي ف التذغيل</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q211">
+            <div class="question-text">س 211: صح أو خطأ إيجار السباني والخواتب واألجور تُعج من التكاليف.الستغيخة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q212">
+            <div class="question-text">س 212: صح أو خطأ   من امثمة التكاليف الثابتة تكمفة السياة والكيخباء والسواد الخام</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q213">
+            <div class="question-text">س 213: صح أو خطأ تعج مرخوفات الريانة واالصالح من التكاليف شبة الستغيخة >ثانيأ> اختر مابين االقهاس</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q214">
+            <div class="question-text">س 214: .الصاقة الانتاجية ...........يمكن الحرول عمييا في ضل االستخجام الكامل لمتدييالت الستاحة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q215">
+            <div class="question-text">س 215: الصاقة الانتاجية....تسثل عسميا حجم الانتاج الحي يمكن الوصول اليو في ضل مختمف الطخوف .الدائجة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  القروي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q216">
+            <div class="question-text">س 216: من العوامل السؤثخة عمى اختيار حجم الصاقة اإلنتاجية:</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ما سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q217">
+            <div class="question-text">س 217: في حالة السوق الكبيخ الحجم فإن األفزل غالبًا:</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  شاقات عذوائية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q218">
+            <div class="question-text">س 218: في حالة ان اماكغ توزيع واس.......تيالك السلعو في اماكغ مختمفة يفزل اختيار</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  شاقات عذوائية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q219">
+            <div class="question-text">س 219: ........ هو السجة التي تطل فييا اآللة قادرة عمى اإلنتاج والتذغيل.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-  العسخ االقترا</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  ال شيء مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q220">
+            <div class="question-text">س 220: .......يسثل عجد الدشوات التي تكون من خالليا مشافع تذغيل العجد واالالت اكبخ من تكمفة التذغيل</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  العسخ الفني</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  ال شيء مسا سبق 8 -..........هو العسخ الحي تدتص.يع خاللو مشتجات المشروع من اشباع رغبات وتفزيالت االفخاد</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  العسخ الاقتصادي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-  العسر الدهقي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  ال شيء مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q221">
+            <div class="question-text">س 221: :من الخدمات االساسية التي يجب توافخاىا في موقع المشروع</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  الكيخباء</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  السياة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-  الغاز</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  كل ماسبق -10يعد القخب من ........ من االعتبارات السختبصة بسخخجات العسمية اإلنتاجية عشج اختيار السوقع.</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  األيجي العاممة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مساسبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q222">
+            <div class="question-text">س 222: ..........كل مايتع .انفاقو في سبيل تشفيح المشروع وتجييده لمتذغيل</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q223">
+            <div class="question-text">س 223: ...... يسثل األصول قريخة األجل الالزمة لموفاء بستصمبات الجورة ا لتذغيم ة األولي في حياة .المشروع</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  األستثسار السب       جئي</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  الشئ مسا سبق</span>
+            </div>
+        </div>
+        <div class="question-block" id="q224">
+            <div class="question-text">س 224: .التكاليف....... يصمق تكاليف عمييا الفتخة ويتحسميا المشروع بغس الشطخ عن حجم الانتاج</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  شبة الستغيخة</span>
+            </div>
+        </div>
+        <div class="question-block" id="q225">
+            <div class="question-text">س 225: .........تعج االجور االضافية من امثمة التكاليف</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  الثابتة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ب-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ء-  شبة الستغيخة</span>
+            </div>
+        </div>
+        <div class="question-block" id="q226">
+            <div class="question-text">س 226: .التكاليف..........التي تتعمق يحجم الشذاط تختفع بارتفاعو وتشخفس بانخفاضو</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  شبة الثابتة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ج-</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>ء-  شبة الستغيخة )(تظبيقات الدراسة الفنية 5 - [/#002060] حداب حجم التعادل [/#002060] = القانون: حجم التعادل [/#002060] التكاليف الثابتة [/#002060] (سعخ بيع الوحجة- [/#002060] التكلفة الستغيخة لموحجة) [/#002060] اذا فخضشا ان = التكاليف الثابتة4000 وحجه نقجية وسعخ بيع الوحجة يبمن2 وحجه نقجية وتكمفة الوحجة الستغيخة1 وحجة نقجية = إذًا: حجم التعادل4000 ( ÷ 2 - 1 = ) 4000 وحجة يعشي المشروع الزم يبيع4000 وحجة عمذان ال يخبح وال يخدخ. ب - ثم ا ب حد قيسة انتاج التعادل ا لقانون: قيسة التعادل = حجم التعادل ×سعخ البيع [/#002060] = إذًا: قيسة التعادل4000 × 2 = 8000 وحجة نقجية</span>
+            </div>
+        </div>
+        <div class="question-block" id="q227">
+            <div class="question-text">س 227: .) % (>نقظة التعادل كشدبة مئهية القانون: نقصة التعادل= [/#002060] التكاليف الكمية الثابتة [/#002060] االيخاد ات الكمية الستوقعة– [/#002060] التكاليف الستغيخة [/#002060] واذا كانت التكاليف الثابتة لمسذخوع500000 الف جشية والتكاليف الكمية الستغيخة1000000 جشية والايرادات الكمية1500000 :السصموب >اوال></div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>أ-  احدب نقصة التعادل</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  ثع احدبيا في حالة زيادة الايرادات الكمية الي1750000</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>أ-  نقصة التعادل= 500000 1500000 - 1000000 اذن نقصة التعادل تداوي100 % المشروع يحقق تعادلو عشج كامل شاقتو اإلنتاجية، أي ال يوجج ربح أو خدارة عشج ىحه الشقصة</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>ب-  في حالة زيادة الايرادات الكمية الي1750000 نقصة التع ادل= 500000 1750000 - 1000000 و المشروع يحقق التعادل عشج تذغيل66.7 ً فقط من شاقتو وما يتع إنتاجو فوق ىحه الشدبة يسثل أرباحا% .لمسذخوع >اخيرا( االئتسان التجاري و)فترة االسترداد</span>
+            </div>
+        </div>
+        <div class="question-block" id="q228">
+            <div class="question-text">س 228: صح او خطأ اال ئتسان التجاري هو الحرول عمى السواد الخام باألجل من السورديغ.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q229">
+            <div class="question-text">س 229: صح أو خطأ الديع العادي يسثل جدءًا من رأس مال الذخكة ويعصي لحسالو حق االدارة ونسبة ارباح.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q230">
+            <div class="question-text">س 230: صح او خطأ زيادة عجد السداىسيغ العادييغ قج تؤدي إلى مسارسة الزغط لتغييخ سياسة الذخك.ة</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q231">
+            <div class="question-text">س 231: يُعج معجل الفائدة من السحجدات األساسية لتقييع القخار الاستثماري.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q232">
+            <div class="question-text">س 232: صح أو خطأ معجل الفائدة هو مقابل االنتطار.</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q233">
+            <div class="question-text">س 233: صح أو خطأ فتخة االستخداد ىي التي يمكن لمسذخوع أن يدتخد رأسسالو خالليا</div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q234">
+            <div class="question-text">س 234: صح أو خطأ : كمسا شالت فتخة االستخداد كمسا أمكغ الحكع عمي جودة السذ.خوع مقارنة بغيخة</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+        <div class="question-block" id="q235">
+            <div class="question-text">س 235: صح أو خطأ  شخيقة االستخداد تأخح في االعتبار الكيسة الدمشية لمشقود طريقة حداب فترة االستر اد د:  حداب فتخة االستخداد كسا يمي: فتخة االستخداد = حجم رأس السال السدتثسخ / صافي التجفقات الشقجية [/#002060]  الدشوية [/#002060] اذا كان :حجم رأس السال السدتثسخ10 مميون جشيو  و :إجسالي اإليخادات الدشوية5 مميون جشيو و :إجسالي التكاليف الدشوية3 مميون جشيو السصموب احدب فتخة االستخاد  اوال > نحدب صافي التدفقات الشقدية الدشهية   = إجسالي اإليخادات الدشوية-   إجسالي التكاليف الدشوية   =   5   مميون جشيو-   3   = مميون جشيو2   مميون جشيو   اذ : ن = فتخة االستخداد10   / مميون جشيو2   = مميون جشيو5   سشوات   إذًا فتخة االستخداد ليحا المشروع ىي5   .سشوات</div>
+            <div class="choice" onclick="checkAnswer(this, false)">
+                <span class="icon"></span>
+                <span>صح</span>
+            </div>
+            <div class="choice" onclick="checkAnswer(this, true)">
+                <span class="icon"></span>
+                <span>خطأ</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer(element, isCorrect) {
+            let questionBlock = element.parentElement;
+            let choices = questionBlock.querySelectorAll('.choice');
+            
+            if (element.classList.contains('disabled')) return;
+
+            choices.forEach(choice => {
+                choice.classList.add('disabled');
+            });
+
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                choices.forEach(choice => {
+                    if (choice.getAttribute('onclick').includes('true')) {
+                        choice.classList.add('correct');
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

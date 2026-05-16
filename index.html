@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسئلة دراسة الجدوى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #818CF8;
+            --success: #10B981;
+            --success-light: #D1FAE5;
+            --danger: #EF4444;
+            --danger-light: #FEE2E2;
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #818CF8, #C084FC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 15px 0;
+            text-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .question-block {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .question-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .q-num {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            white-space: nowrap;
+        }
+
+        .choices-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice:hover:not(.disabled) {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: var(--primary-light);
+            color: white;
+            transform: scale(1.01);
+        }
+
+        .choice.correct {
+            background: rgba(16, 185, 129, 0.1) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .choice.wrong {
+            background: rgba(239, 68, 68, 0.1) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        .choice.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .icon {
+            margin-left: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid currentcolor;
+            transition: all 0.3s ease;
+        }
+
+        .correct .icon {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        .correct .icon::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        .wrong .icon {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .wrong .icon::before {
+            content: "\f00d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #818CF8, #C084FC);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .question-block {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <header>
+            <h1>اختبار دراسة الجدوى</h1>
+            <div class="subtitle">قم باختيار الإجابة الصحيحة لكل سؤال</div>
+        </header>
+        <div class="question-block" id="q1" style="animation-delay: 0.1s">
+            <div class="question-text"><span class="q-num">س 1</span> <span>...............كل نشاط تقوم به جهة عامة ويؤدي إلى إشباع حاجة عامة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع عام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>المرفق العام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع خاص</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q2" style="animation-delay: 0.2s">
+            <div class="question-text"><span class="q-num">س 2</span> <span>"نوع النشاط أو الخدمة التي يرى الرأي العام في دولة معينة أن على الحكام القيام بها نظراً لاهميتها للجماعة ولعدم إمكانية تأديتها على الوجه اْلمثل دون تدخل الحكام</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع عام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>المرفق العام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع خاص</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q3" style="animation-delay: 0.30000000000000004s">
+            <div class="question-text"><span class="q-num">س 3</span> <span>الهيئة أو المشروع التي تعمل باطراد وانتظام تحت إدارة الدولة المباشرة لسد حاجات الجمهور والقيام بأداء الخدمات العامة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع عام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>المرفق العام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع خاص</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q4" style="animation-delay: 0.4s">
+            <div class="question-text"><span class="q-num">س 4</span> <span>نشاط يهدف إلى إشباع حاجة عامة للشعب على سبيل الانظام والاضطراد</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع عام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>المرفق العام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروع خاص</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q5" style="animation-delay: 0.5s">
+            <div class="question-text"><span class="q-num">س 5</span> <span>الاتجتة الأخير يري ان أن إدارة المرفق العام ال تقتصر بالضرورة على الدولة أو أشخاص القانون العام بل قد يقوم بها أشخاص عاديون في القطاع الخاص</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q6" style="animation-delay: 0.6000000000000001s">
+            <div class="question-text"><span class="q-num">س 6</span> <span>إدارة المرفق العام ال تقتصر بالضرورة على الدولة أو أشخاص القانون العام بل قد يقوم بها أشخاص عاديون في القطاع الخاص شريطة أن تتوافر المبادئ الاساسية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مبدأ شرعية النشاط</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مبدأ انتظام سير المرفق واطراده</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مبدأ الحاجة العامة للمرفق</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q7" style="animation-delay: 0.7000000000000001s">
+            <div class="question-text"><span class="q-num">س 7</span> <span>المرفق العام قد يؤدي إلى تحقيق أرباح معينة طالما أن اْلساس في المرفق هو إشباع حاجات عامة للمواطنين دونما إخّلل بالوظيفة االجتماعية للنشاط</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q8" style="animation-delay: 0.8s">
+            <div class="question-text"><span class="q-num">س 8</span> <span>المرفق العام الذي يديره أشخاص القانون الخاص بحرياتهم ومبادأتهم، وال يكون للدولة أية تدخلات الا في وضع بعض التشريعات المتعلقة بالتنظيم عن بعد للمرفق، مثل قواعد المعاملات المدنية أو التجارية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q9" style="animation-delay: 0.9s">
+            <div class="question-text"><span class="q-num">س 9</span> <span>المرفق العام الذي يديره أشخاص القانون الخاص بحرياتهم ومبادأتهم، مع وجود بعض التدخلات  من قبل الدولة التي تعمد إلى وضع تشريعات تكفل موافقتها ورقابتها وتوجيهها لهذا النشاط، بما ال يخل بالوظيفة الاجتماعية  للمرفق، مثل إصدار تراخيص البناء، والهدم، ومد المياه، ونظم اْلسعار</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q10" style="animation-delay: 1.0s">
+            <div class="question-text"><span class="q-num">س 10</span> <span>المشروع العام  لا   ينصرف إلى نوع النشاط أو خدمة، كما هو الحال بالنسبة للمرافق العامة، بل ينصرف إلى المنشأة أو الجهات التي تتولى القيام بالنشاطات العامة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q11" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 11</span> <span>من المعايير الرئيسية التي يحكمان وجود المشروعات العامة معيار إدارة المشروع العام لا بد أن تتولى الدولة إدارة المشروع بنفسها مباشرة، أو من قبل أي من منشآتها العامة، أو أن تضمن إدارته من قبل أية جهة أخرى بنا ًء على تكليف منها، وتضع شروط ذلك بإرادتها المطلقة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q12" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 12</span> <span>من المعايير الرئيسية التي يحكمان وجود المشروعات العامة  معيار رأس مال المشروع العام ال بد أن تمتلك الدولة نسبة من رأس مال المشروع ال تقل عن %51 من جملته</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q13" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 13</span> <span>من المعايير الرئيسية التي يحكمان وجود المشروعات العامة  معيار  الشخصية المستقلة أو قانونية   الا أن هناك بعضاً من المشروعات العامة التي يتم تنفيذها أو إداراتها من قبل المصالح أو الوزارات العامة لم يتم منحها مثل هذه الاستقلالية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q14" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 14</span> <span>من أسباب ضعف القطاع الخاص في معظم هذه المجتمعات، وعدم قدرته على النهوض بمشاريع التنمية التي ستخرج البّلد من التخلف وذلك..........</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>أشخاص القطاع الخاص أنفسهم يفتقرون إلى المهارات والقدرات التنظيمية والتشغيلية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>عدم قدرته على توفير الكفاءات أو المهارات البشرية الّلزمة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>عدم امتلاكه القدرات المالية الّلزمة لتمويل المشاريع</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q15" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 15</span> <span>مصادر تمويل المشروعات العامة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>التمويل بإصدار اسهم في السوق المالية العامة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>القروض</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>التمويل من الخزانة العامة للدولة</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q16" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 16</span> <span>من امثلة الخزانة العامة كمصادر تمويل المشروعات العامة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>وضع نظام للإعانات والمساعدات الاستثنائية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>وضع نظام للإقراض الحكومي، تتولى</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تخصيص ميزانية رأسمالية أو استثمارية للمشروعات</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q17" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 17</span> <span>من امثلة القروض كمصادر تمويل المشروعات العامة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الاقتراض المباشر من المواطن عن طريق السندات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>البنوك التجارية المختلفة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المؤسسات المالية العامة المملوكة ملكية تامة للدولة</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q18" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 18</span> <span>يكون التركيز عند التقييم التجاري على المنافع والتكاليف النقدية المباشرة الملموسة للمشروع. أما التقييم الاجتماعي فيشمل أيضاً الآثار غير المباشرة للمشروع من منافع وتكاليف سواء ملموسة أو غير ملموسة.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q19" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 19</span> <span>تحسب الأسعار في التقييم التجاري على أساس الأسعار السوقية كأسعار عوامل الإنتاج وأسعار الصرف. بينما في التقييم الاجتماعي تحسب الأسعار الاجتماعية لكى تعبر عن التكلفة الحقيقية للموارد الاقتصادية في المجتمع التي قد تختلف عن الأسعار السوقية لها.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q20" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 20</span> <span>عند خصم التدفقات النقدية للوصول إلى القيمة الحالية الصافية للمشروع في التقييم التجاري يستخدم سعر الخصم المعبر عن معدل الفائدة البديل أو المتوسط المرجح لتكلفة التمويل. أما في التقييم الاجتماعي فيستخدم سعر الخصم الاجتماعي الذي يعبر عن التكلفة الحقيقية للموارد المالية من وجهة نظر المجتمع.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q21" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 21</span> <span>أمثلة : للمنافع غير المباشرة : ارتفاع المستوى الصحي أو البيئي أو الثقافي في المجتمع المحيط.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q22" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 22</span> <span>أمثلة للتكاليف غير المباشرة تلويث المياه أو الهواء أو الضوضاء</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q23" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 23</span> <span>التقييم التجاري يهتم بالربحية التجارية أما التقييم الاجتماعي  فيبحث في مدى مساهمة المشروع في تحقيق الأهداف الاجتماعية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q24" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 24</span> <span>هو المتغير الاساسي الذى يؤثر على الاستهلاك  والادخار وهو مقياس كمي يوضح مستوى الرفاهية القومية ومدى إشباع الحاجات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الفائض الاجتماعي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدخل القومي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>القيمة المضافة الصافية القومية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q25" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 25</span> <span>تعبر عن مجموع المنافع التي يحصل عليها المجتمع من نشاط المشروع بعد طرح كافة تكاليف مستلزمات إنتاج هذه المنافع إضافة إلى الاهلاكات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الفائض الاجتماعي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدخل القومي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>القيمة المضافة الصافية القومية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q26" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 26</span> <span>فهو الجزء من القيمة المضافة الذي يتم التصرف فيه عن طريق القنوات المختلفة للتوزيع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الفائض الاجتماعي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدخل القومي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>القيمة المضافة الصافية القومية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q27" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 27</span> <span>هو وحدة استثمارية تستخدم مجموعة من الموارد الاقتصادية أو عناصر الانتاج  رأس المال والعمل واْلرض والتنظيم (في إنتاج السلع والخدمات بهدف تحقيق الربح أو تحقيق المنافع الاجتماعية العامة أو تحقيق الاثنين معا</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاجتماعي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاقتصادي</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q28" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 28</span> <span>عبارة عن فكرة أو اقتراح باستثمار قدر من الموارد الاقتصادية المتاحة في فرصة استثمارية جديدة أو قائمة وذلك بهدف تحقيق أكبر عائد اقتصادي ممكن لمّلك المشروع والبيئة المحيطة به خّلل مدة حياة المشروع الطويلة في المستقبل ، أي تهدف هذه المشروعات إلي تحقيق الربح</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاجتماعي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاقتصادي</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q29" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 29</span> <span>قد يكون المشروع  الاستثماري هو مشروع جديد أو توسع في مشروع قائم أو احّلل وتجديد لاصول الثابتة أو المفاضلة بين الشراء أو التأجيرلآلالت والمعدات كأصول</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q30" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 30</span> <span>يهتم  المشروع الاستثماري الاقتصادي من وجهة نظر المستثمر بتحقيق</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>كتساب الشهرة في مجالات الانتاج والتسويق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>التسويق المحلي والخارجي للمنتجات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جودة العالية الانتاج</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تعظيم الربحية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q31" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 31</span> <span>أنه عبارة عن فكرة أو اقتراح باستثمار قدر من الموارد الاقتصادية المتاحة في فرصة استثمارية جديدة أو قائمة ، وذلك بهدف تحقيق اكبر قدر من المنافع الاجتماعية والقومية العامة ْلفراد المجتمع بصفة عامة وذلك طوال حياة المشروع المستمرة في المستقبل ، أي ال تهدف هذه المشروعات ألي تحقيق ربح ، ْلنها تقدم خدماتها إما مجانا أو بسعر رمزي اقل من التكلفة أو بسعر التكلفة فقط</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاجتماعي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاقتصادي</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q32" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 32</span> <span>من أمثلة  المشروعات الاستثمارية  الاجتماعية.....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروعات االستثمارية بالوحدات الحكومية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروعات  الاستثمارية للمؤسسات والجمعيات الاهلية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لمشروعات الاستثمارية بالجمعيات التعاونية الزراعية واْلسكانية والاستهلاكية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q33" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 33</span> <span>تهتم المشروعات  الاستثمارية  الاجتماعية من وجهة نظر المستثمر بتحقيق الاهداف العامة  تعظيم المنافع  الاجتماعية ، عن طريق قيام هذه المشروعات  الاجتماعية بتقديم خدماتها للمواطنين إما مجانا أو بسعر اقل من التكلفة ، أو بسعر التكلفة أحيانا</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q34" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 34</span> <span>تهتم المشروعات  الاستثمارية  الاجتماعية من وجهة نظر المستثمر بتحقيق الاهداف العامة    تحقيق الأهداف الاستراتيجية للدولة ، والتي تتمثل في توفير هذه الخدمات الاجتماعية الأساسية للمواطنين تحقيقا لمبدأ حق المواطن علي الدولة ، والتي لا يستطيع القطاع الخاص القيام بها لأنها مشروعات كثيفة الاستثمار من ناحية كما أن خدماتها تقدم للمواطن مجانا أو بسعر اجتماعي اقل من أو في حدود سعر التكلفة كمشروعات استثمارية اجتماعية لا تهدف إلي تحقيق الربح.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q35" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 35</span> <span>عبارة عن فكرة او اقتراح باستثمار قدر من الموارد الاقتصادي المتاحة في فرصة استثمارية جديدة او قائمة ، وذلك لتحقيق هدفين من وجهة نظر المستثمر</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاجتماعي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المشروع الاستثماري الاقتصادي</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q36" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 36</span> <span>الهدف الاجتماعي  في المشروع الاقتصادي الاجتماعي يتمثل في  تقديم السلع والخدمات ْلفراد المجتمع بسعر اجتماعي مناسب لامكانيات المالية لمعظم  أفراد المجتمع لاسيما الطبقات الاجتماعية محدودة الدخل</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q37" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 37</span> <span>السعر الاقتصادي  للسلعة أو الخدمة هو السعر الذي يكون إما اقل من التكلفة أو يغطيها فقط دون تحقيق ربح</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q38" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 38</span> <span>الدراسة التي يتم إعدادها في المرحلة الاولي من المشروع وفيها يتم تحليل البيئة المحيطة بالتفصيل، بحيث يتم جمع البيانات الازمة التي من خلالها يتم معرفة جدوى نجاح المشروع من عدمه</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى التمهيدية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى الاقتصادية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى المالية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q39" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 39</span> <span>هي أشبه ما تكون بعملية تحليل مفصلة لجميع الجوانب الحاسمة لنجاح المشروع، وفيها يتم التركيز على الجوانب الاقتصادية بشقيها الموجب والسالب</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى التمهيدية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى الاقتصادية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى المالية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q40" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 40</span> <span>هي مجموعة من الدراسات المتخصصة والتي تتسلسل بشكل كبير والتي تهتم بدراسة كافة جوانب المشروع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى التمهيدية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى الاقتصادية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة الجدوى المالية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q41" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 41</span> <span>يتم في كل مرة صياغة دراسة الجدوى فيها استخدام العديد من الاساليب المختلفة التي يتم تحديد العديد من الاستراتيجية المختلفة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q42" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 42</span> <span>المرحلة الأول من دراسة الجدوي الاقتصادية هي....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية  او تصفية الافكار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q43" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 43</span> <span>المرحلة الثانية من دراسة الجدوي الاقتصادية هي....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية  او تصفية الافكار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q44" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 44</span> <span>المرحلة الثالثة من دراسة الجدوي الاقتصادية هي....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية  او تصفية الافكار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q45" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 45</span> <span>المرحلة الرابعة من دراسة الجدوي الاقتصادية هي....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية  او تصفية الافكار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q46" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 46</span> <span>المرحلة الخامسة من دراسة الجدوي الاقتصادية هي....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة المالية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q47" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 47</span> <span>المرحلة السادسة من دراسة الجدوي الاقتصادية هي....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>التقييم المالى للمشروع</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية  او تصفية الافكار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q48" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 48</span> <span>الدراسة التي تهتم بـ خلق وتصفية أفكار اْلعمال الجديدة للمشروعات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q49" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 49</span> <span>عادة  ما يركز رجال الاعمال على فكرة سلعة جديدة وتسيطر عليه مزايا ولا يرى الجانب الاخر منها فتكون النتيجة الطبيعية هي الفشل</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q50" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 50</span> <span>المعايير التي يستخدمها رجل الاعمال والمخطط الصناعي يبحثان عن تلك السلعة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>أن تستطيع السلعة أن تنافس السلع الحالية بنجاح</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تخدم السلعة حاجة غير مخدومة حالياً</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تخدم السلعة سوقاً حالية يتفوق الطلب فيها على العرض</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q51" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 51</span> <span>تقوم التصفية المبدئية باستبعاد الكثير من الافكار وفي نفس الوقت فإنها تترك عدداً من الافكار اْلخرى التي تحتاج إلى مزيد من الدراسة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q52" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 52</span> <span>تتضمن الدراسة التمهيدية :.......</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>أ و ب  معا</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>وصف للسوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>وصف للسلعة</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q53" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 53</span> <span>يطلق الاقتصاديون فشل السوق (Market Failure) في تنمية الموارد البيئية ، حيث تقل النفقات الخاصة عن النفقات الاجتماعية التي لحقت بالمجتمع.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q54" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 54</span> <span>إن العلاقة بين البيئة والمشروع ليست علاقة من جانب واحد فهي علاقة ايجابية فكما يوجد أثر للمشروع علي البيئة سواء كان إيجابيا أو سلبيا فإنه يوجد أثر للبيئة علي المشروع بنفس الآلية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q55" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 55</span> <span>يشمل هذا التصنيف المشروعات ذات الاثار البيئية الضئيلة التي يمكن معالجتها و في هذه الحالة يجب علي مقدم المشروع استيفاء نموذج التصنيف البيئي ) وتضم هذه القائمة المشروعات التي قد يتم الموافقة عليها دون إجراء دراسات تفصيلية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة السوداء</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة الرمادية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة البيضاء</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q56" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 56</span> <span>تشمل هذه القائمة المشروعات التي يمكن أن تحدث اثار بيئية هامة ويتم تحديد هذه المشروعات بناء علي اْلنشطة وكمية اْلنتاج وحجم المشروع وفي الحالات التي لم يتم وضع التصنيف حدود حجم اْلنتاج لها تؤخذ كافة اْلحجام</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة السوداء</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة الرمادية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة البيضاء</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q57" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 57</span> <span>يتم فحص مشروعات القائمة الرمادية طبقا للشروط التي يقوم الجهاز بتحديدها والرد عليها من جهاز شئون البيئة خلال 90 يوما من تاريخ استّلمه المستندات المطلوبة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q58" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 58</span> <span>وتتضمن هذه القائمة المشروعات التي سيتطلب لها إجراء تقييم كامل الاثار البيئية ويتم تحديد هذه المشروعات تبعا لأنشطتها وكمية إنتاجها وحجم المشروع وفي الحالات التي لم يضع التصنيف حدود وحجم الإنتاج لهل تؤخذ كافة الأحجام وتنتهي عملية التقييم إما بالموافقة علي المشروع بما في ذلك الإجراءات التي يتطلب اتخاذها لضمان حماية البيئة ، أو عد الموافقة علي المشروع ، وقد يحدث في حالات محددة عدم الموافقة على هذا النوع من المشروعات.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة السوداء</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة الرمادية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مشروعات القائمة البيضاء</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q59" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 59</span> <span>عبارة عن  مجموعة من الأطر المؤسسية والنظم الاقتصادية والسياسية والاجتماعية والقانونية المؤثرة علي توجهات القرارات الاستثمارية في أي اقتصاد قومي وتنطوي علي مجموعة من المؤشرات والأدوات التي تؤثر بطريقة مباشرة أو غير مباشرة سواء إيجابية أو سلبية علي القرارات الاستثمارية وبالتالي علي المشروعات الاستثمارية عند بحث جدواها الاقتصادية.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لا شيء مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مناخ التسوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>مناخ الاستثمار</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الاقتصادية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q60" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 60</span> <span>مجموعة الدراسات والبحوث التسويقية ، تتعلق بالسوق الحالي والمتوقع للمشروعات المقترحة محل الدراسة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية  او تصفية الافكار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q61" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 61</span> <span>ينجم عنها قدرا من البيانات والمعلومات التسويقية، تسمح بالتنبؤ بحجم وقيمة منتجات محددة ومشروعات معينة خلال فترة مقبلة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية  او تصفية الافكار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q62" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 62</span> <span>تهدف دراسة السوق الى التعرف على الطلب والعرض والفجوة التسويقية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q63" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 63</span> <span>تهدف دراسة السوق الى التعرف على الطلب والعرض والفجوة التسويقية من خّلل الخطوات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تجميع الكميات التي تم إنتاجها في سنة معينة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تحليل جانب الطلب التاريخي على منتجات المشروع</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>توصيف السوق الخاص بالمشروع في الدولة ومنطقة المشروع</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q64" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 64</span> <span>يتم توصيف السوق الخاص بالمشروع في الدولة ومنطقة المشروع وشرح الشكل العام للمشروعات المماثلة وتقسيماتها المختلفة ، وتستخدم عدد من المعايير لتجزئة السوق مثل</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الاجتماعية     -    المنطقة الجغرافية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الديموغرافية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المعايير الاقتصادية أو الداخلية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q65" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 65</span> <span>تعتمد هذه الطريقة على استبيانات يتم ملؤها من خلال الاتصال بالمستهلك عن طريق التليفون أو البريد العادي أو الالكتروني أو المقابلات الشخصية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>A&B</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>طريقة دلفى</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>طريقة المسح الميداني</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q66" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 66</span> <span>تعتمد على استطّلع آراء الخبراء في المجال المعين</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>A&B</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>طريقة دلفى</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>طريقة المسح الميداني</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q67" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 67</span> <span>من الاسالب التي يجب النظر اليها عن دخول منافسه أسلوب انتاجي مكثف للعمال .....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>50% عمالة 50% معدات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>20% عمالة 80% معدات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>80% عمالة 20% معدات</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q68" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 68</span> <span>من الاسالب التي يجب النظر اليها عن دخول منافسه أسلوب انتاجي راس مال .....</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>50% عمالة 50% معدات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>20% عمالة 80% معدات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>80% عمالة 20% معدات</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q69" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 69</span> <span>يمكن تعريف دراسات السوق أو ما تعرف ببحوث السوق على أنها البحوث التي تجرى داخل وخارج الحدود القومية للدولة وتتضمن باحثين ومفردات بحثية من مختلف الدول وبمختلف الثقافات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لا شيء مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مناخ التسوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مناخ الاستثمار</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>دراسات السوق او بحوث السوق</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q70" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 70</span> <span>تتركز ....... في مجال التسويق الدولي على دراسة اتجاهات وسلوك المستهلكين في مختلف الدول ومدى التشابه والاختلاف في الثقافات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لا شيء مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>بحوث السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>البحوث الاكاديمية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>البحوث التجارية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q71" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 71</span> <span>يتعلق التي تجريها منظمات متخصصة فإنها تتركز في بحث مشكلات تطبيقية متعلقة بالفرص المتاحة والمنتجات المزمع تسويقها والحملات الترويجية المطلوبة وقنوات التوزيع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لا شيء مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>بحوث السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>البحوث الاكاديمية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>البحوث التجارية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q72" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 72</span> <span>تنطوي بحوث السوق التجارية على مرحلة البحث الاستكشافي التي تتضمن إجراء بحث مكتبي معتمدا على البيانات الثانوية المتاحة عن الأسواق المستهدفة مثل بيانات معدل النمو ودرجة الاستقرار السياسي والاقتصادي</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q73" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 73</span> <span>بحوث التسويق في حد ذاتها تعد ضمانا لنجاح استراتيجيتك لانها تساعدك في اخاذ القرارات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q74" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 74</span> <span>شركة أمريكية شحنت كمية كبيرة من الكاتشب إلى السوق الياباني دون دراسة سلوك المستهلك، معتقدة وجود فرصة استثمارية. لكن المنتج لم يحقق مبيعات لأن اليابانيين يفضلون صلصة الصويا بدل الطماطم، ففشل دخول السوق بسبب عدم فهم تفضيلات العملاء في رأيك يعد هذا .</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الفشل في تقييم الفروق بين هياكل السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>التوجيه الخاطئ لبحوث السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>اهمال دراسة السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة سوق غير كافية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q75" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 75</span> <span>شركة كنتاكي دخلت السوق البرازيلية وافتتحت فروعًا في ساو باولو، لكن المبيعات جاءت ضعيفة. السبب كان عدم دراسة كافية للسوق والمنافسين، حيث إن المستهلك البرازيلي يفضل الدجاج المشوي على الفحم وبأسعار منخفضة أكثر من الدجاج المقلي الغزير بالزيت الذي تقدمه كنتاكي، مما أدى لضعف الإقبال.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الفشل في تقييم الفروق بين هياكل السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>التوجيه الخاطئ لبحوث السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>اهمال دراسة السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>دراسة سوق غير كافية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q76" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 76</span> <span>شركة مياه غازية أمريكية درست السوق الإندونيسي وركزت فقط على المناطق الحضرية، ثم عممت النتائج على كل السكان. بناءً على ذلك أنشأت فروعًا كبيرة للتعبئة والتوزيع، لكن تجاهل الفروق بين الحضر والريف في العادات الاستهلاكية أدى إلى ضعف المبيعات ونتائج غير متوقعة.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الفشل في تقييم الفروق بين هياكل السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>التوجيه الخاطئ لبحوث السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>اهمال دراسة السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة سوق غير كافية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q77" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 77</span> <span>شركة Cummins واجهت انخفاضًا في مبيعات محركات الديزل في أوروبا، لأن السوق الأوروبي يعتمد بشكل كبير على شركات تصنيع السيارات مثل مرسيدس وفولفو. هذا الاختلاف عن السوق الأمريكي جعل المنافسة أصعب، بسبب عدم تقييم الفروق في هيكل السوق بين المنطقتين بشكل صحيح.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الفشل في تقييم الفروق بين هياكل السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>التوجيه الخاطئ لبحوث السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>اهمال دراسة السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة سوق غير كافية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q78" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 78</span> <span>شركة Best Foods حاولت تسويق مشروبها السويسري في الولايات المتحدة لكنها اختارت شريحة غير مناسبة لاختبار السوق، مما أدى لنتائج ضعيفة بسبب اختلاف الأذواق.وفي مثال آخر، شركة أمريكية اختبرت سوق الكورن فليكس في فرنسا واعتقدت أنه لا يوجد طلب عليه لأن الفرنسيين لا يتناولونه في الإفطار ويفضلون الخبز والكرواسون، فاستنتجت خطأً عدم وجود فرصة.لكن منافسًا آخر درس السوق من زاوية مختلفة، ووجد أن ضيق الوقت لدى الأسر الفرنسية وزيادة الاهتمام بالتغذية يمثلان فرصة حقيقية، فنجح في تسويق المنتج وتحقيق طلب عليه.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الفشل في تقييم الفروق بين هياكل السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الفشل في تقييم وإدراك الفروق الثقافية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>اهمال دراسة السوق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دراسة سوق غير كافية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q79" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 79</span> <span>هناك خرافات  ان بحوث التسويق خاصة بالاكاديميين فقط</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطا</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q80" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 80</span> <span>هناك خرافات  ان بحوث التسويق مكلفة للغاية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطا</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q81" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 81</span> <span>من خطوات البحث التسويقي:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تحديد الموازنة والبحث عن مصادر لتمويل البحث</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تحديد اْساليب المستخدمة في البحث</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تحديد الموضوع ووضع أهداف البحث</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q82" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 82</span> <span>من خطوات البحث التسويقي:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>اختيار طريقة المسح.</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>البدء بتجميع البيانات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>اختيار وتدريب من يتولى القيام بعملية البحث</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q83" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 83</span> <span>يعد     من أفضل أساليب البحث باعتباره الخطوة الأولي في عملية تقييم الأسواق المستهدفة وبه يمكن جمع بيانات ثانوية Secondary من داخل المنشأة أو من مصادر أخرى خارج المنشأة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>البحث الاكاديمي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>البحث المكتبي والبيانات الثانوية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q84" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 84</span> <span>من امثلة البحث المكتبي:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المجلات والصحف العامة والمتخصصة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المقالات والنشرات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>بيانات عن الدولة أو مسوحات سوق ومعلومات عن الشركة ذاتها</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q85" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 85</span> <span>من عيوب البحث المكتبي:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تقادم البيانات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تضارب البيانات والاحصاءات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>عمومية البيانات</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q86" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 86</span> <span>المصادر الاساسية للبيانات الثانوية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المؤسسات الدولية والاقليمية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المؤسسات الوطنية لتنمية الصادرات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المركز الهولندي لتنمية صادرات الدول النامية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q87" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 87</span> <span>المصادر الاساسية للبيانات الثانوية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>المجلات والجرائد التجارية او البحث عن طريق النت</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>البنـــــــــــوك</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>السفارات والملحقيات التجارية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q88" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 88</span> <span>هو أسلوب تجميع بيانات أولية Primary باستخدام المقابلات واستمارات الاستقصاء ومراجعة المحلات والمتاجر والمشاهدات واختيارات المنتج .</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>البحث المكتبي</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>البحث الميداني</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q89" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 89</span> <span>يعتمد أسلوب تنفيذ البحث الميداني على حجم العينة والدولة المستهدفة والموازنة المتاحة والمعلومات المطلوب الحصول عليها وطبيعة المستهلكين أو المستخدمين</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q90" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 90</span> <span>تبدأ عملية البحث الميداني داخل الأسواق المحلية بالتعرف على الشركات الأخرى التي تصدر إلى الأسواق المستهدفة ، وإمكانات هذه الشركات ،</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q91" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 91</span> <span>يمكن الحصول على حجم هائل من المعلومات والبيانات عن الأسواق المستهدفة وعناصر المنافسة والأسعار والمنتجات والوسطاء والمستوردين وتجار الجملة وتجار التجزئة بالاضافة إلى إمكانية الحصول على عينات من المنتجات المنافسة إلى غير ذلك من المعلومات المطلوبة وذلك عن طريق الاتصال بأحد المراكز الاستشارية التى يكون مقرها الأساسي داخل أسواق الدولة المستهدفة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q92" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 92</span> <span>الفرصة عبارة عن حاجة غير مشبعة لدى المستهلك أو احتياج منتج ما أو خدمة أو مادة خام أو سلعة وسيطة لأحد المستخدمين الصناعيين</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q93" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 93</span> <span>ان ................... تعتبر هى الصياغة الكاملة لكيان المشروع المادى</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q94" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 94</span> <span>تتناول جميع الجوانب للمشروع بدايه من تحديد الطاقة الانتاجية وبرنامج الانتاج على مدى عمر المشروع الى اختيار الموقع والانشاءات، وتحديد المواد الخام ، واختيار الآلات والمعدات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الدراسة الفنية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التسويقية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة البيئية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الدراسة التمهيدية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q95" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 95</span> <span>تعكس اقصى حجم للانتاج يمكن الحصل عليه في ظل الستخدام الكامل لكافة التسهيلات المتاحة خلال فترة زمنية معينة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الطاقة الانتاجية القصوى</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الطاقة الانتاجية العادية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q96" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 96</span> <span>تعكس الطاقة الانتاجية التي يمكن الحصل عليها في ظل مختلف الظروف الاقتصادية والاجتماعية والسياسية السائدة. وبمعنى آخر فان الطاقة الانتاجية العادية تمثل حجم الانتاج</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الطاقة الانتاجية القصوى</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الطاقة الانتاجية العادية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q97" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 97</span> <span>يعتبر ....................... احد الاساليب الهامة التي يتم استخدامها في تحديد حجم الانتاج وذالك في نطاق دراسة جدوي المشروعات نظرا الانة يساعدنا علي تحديد اقل مستوى من الانتاج او المبيعات يمكن للمشروع ان يحققة دون ان يتعرضللمخاطر اي دون تحقيق خسائرك</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تحليل التعادل</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>نقطة التعادل</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>ايراد متوسط</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q98" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 98</span> <span>يتحقق انتاج التعادل عند النقطة التي يتعادل عندها الايراد الكلي المتوقع مع التكاليف الكلية[ الثابتة والمتغيرة]المتوقعة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q99" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 99</span> <span>اذا كان السوق السائد هو سوق المنافسة الكاملة حيث يستطيع المستثمرن يبيع اى كمية من السلعة عند السعر السائد في السوق . في مثل هذة الظروف فان السوق الن يكون عاملا موثرا فى قرار الاختيار بين الاحجام المختلفة للمشروع المقترح.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q100" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 100</span> <span>وهوتمثيل سعر البيع المتوقيع  ت م ع  تمثل التكلفة المتوسطة اى تكلفة الوحدة المتغيرة والتى يمكن الحصول عليها</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الايراد المتوسط</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>دالة التكاليف الكلية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تحليل التعادل</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q101" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 101</span> <span>توضح العلاقة بين حجم الانتاج  ( متغير و مستقل ) او تكاليف الانتاج الكلية حيث بينهما علاقة خطية .</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>لاشئ مماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الايراد المتوسط</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>دالة التكاليف الكلية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تحليل التعادل</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q102" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 102</span> <span>اذا كان السوق السائد هو سوق المنافسة الكاملة حيث يستطيع المستثمرن يبيع أى كمية من السلعة عند السعر السائد في السوق . في مثل هذة الظروف فان السوق الن يكون عاملا موثرا فى قرار الاختيار بين الاحجام المختلفة للمشروع المقترح.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q103" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 103</span> <span>التكاليف الثابتة تظل ثابتة مهما تغير حجم الانتاج</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q104" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 104</span> <span>هناك عوامل كثيرة ومتعددة توخذ فى الاعتبار عن اتخاذ قرار باختيار موقع مصنع نذكر منها</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مدى القرب من مصارد المواد الخام</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مدى توافر المواد الخام الازمة الانتاج</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مدى القرب من مراكز توزيع المنتجات</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q105" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 105</span> <span>العنصر الرئيسي من التكاليف الاستثمارية يمثل كافة ما يتم انفاقة على المشروع المقترح في مراحل دراستة وتجهيزه حتى يصبح جاهزا للعمل ويطلق على هذا النواع من التكاليف عادة الاستثمار المبدئ</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q106" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 106</span> <span>بصفة عامة التكاليف الاستثمارية تتكون من ثلاثة عنصر رئيسية الاستثمار المبدئى  و راس المال العامل و قيمة الاصول فى نهاية العمر الانتاجي للمشروع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q107" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 107</span> <span>هو يمثل قيمة مايتم اتفاقة في سبيل تنفيذ المشروع وتجهيزه للتشغيل</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الاستثمار المبدئى</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>راس المال العامل</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>قيمة الاصول فى نهاية العمر الانتاجي للمشروع</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q108" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 108</span> <span>هي تتضمن كافة بنود التكاليف التي يتم انفاقها على الاصول والتجيهيزات المادية الملموسة طويل الاجل</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الاستثمارات الثابتة شبة الملموسة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الاستثمارات الثابتة غيرالملموسة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الاستثمارات الثابتة الملموسة</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q109" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 109</span> <span>الاستثمارات الثابتة الملموسة من امثلتها:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف التاسيس واعداد المكاتب وتجهيزها</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف الحصوال على الآلات والمعدات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف المباني والانشاءات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف الحصول على الأرض.</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q110" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 110</span> <span>الاستثمارات الثابتة الملموسة من امثلتها:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>تكاليف الحصول على الاثاث والمفروشات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مصاريف النقل والضرائب الجمركية على العدد والالات</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>احتياطي الطوارئ وارتفاع الاسعار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q111" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 111</span> <span>الاستثمارات الثابتة غير الملموسة  هي تمثل نوعا من النفقات الراسمالية طويلة الاجل لا تنفق على بنود استثمارية غير ملموسة وبعض بنود هذه التكاليف يكون لها قيمة بيعية غير ملموسة:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q112" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 112</span> <span>ي تمثل نوعا من النفقات الراسمالية طويلة الاجل لا تنفق على بنود استثمارية غير ملموسة وبعض بنود هذه التكاليف يكون لها قيمة بيعية غير ملموسة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الاستثمارات الثابتة شبة الملموسة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>الاستثمارات الثابتة غيرالملموسة</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الاستثمارات الثابتة الملموسة</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q113" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 113</span> <span>الاستثمارات الثابتة الغير ملموسة من امثلتها:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف الدعاية والاعلان قبل الافتاح او قبل تشغيل المشروع</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف دراسة الجدة التفصيلية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف السفريات والتنقلات والحفلات وغيرها من النفقات المماثلة خلال فترة دراسة المشروع</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف دراسة الجدوى التمهيدية</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q114" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 114</span> <span>الاستثمارات الثابتة الغير ملموسة من امثلتها:</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>فوائد القروض طويل الاجل يتم دفعها خلال فترة الانشاء والتجهيز.</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف حق المعرفة والاثاوة Royally وتكاليف الحصول على الاسم التجاري.</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف دراسة عروض توريد الاصول ومستلزمات الانتاج</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>تكاليف تدريب العمالة خلال فترة الانشاء والتجهي</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q115" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 115</span> <span>بصفة عامة فان كافة بنود الاستثمارة الثابتة غير الملموسة تتدرج محاسبيا تحت اسم حسابات الاصول المعنوية وتسهلك قيمتها من الايرادات الجارية خلال فترات لا يتعدى خمسة اعوام تشغيلية وطبقا لما يقررة المشروع.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q116" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 116</span> <span>مفمهوم ...........فى نطاق دراسة جدوى المشروعات بيضمن مجموعة الاصول قصير الأجل الت يتم تقديرها بهدف الوفاء بمتطلبات الدورة التشغيلية الأولى في حياة المشروع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>الاستثمار المبدئى</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>راس المال العامل</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>قيمة الاصول فى نهاية العمر الانتاجي للمشروع</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q117" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 117</span> <span>تتضمن التكاليف الاستثمارية لاي مشروع مقترح مجمعة من الاصول الاسمالية قصير الاجل يطق عليها عادة الاستثمار المبدئي</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q118" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 118</span> <span>يتضمن راس المال العامل بنود.........</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>جميع ماسبق</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>مجموع الاصول النقدية التي يتم تخصيصها لمواجهة اية اعبا نقدية</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>قيمة المخزون من المواد الخام والمنتجات الوسيطة وقصع الغيار</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q119" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 119</span> <span>وبصفه عامة تختلف فترة التشغيل الأولى من مشروع الى اخر . وفقا لاختلاف طبيعة نشاط هذا المشروع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q120" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 120</span> <span>فى المشروعات السياحية وبصفة خاصة مشروعات الفنادق قد تصل الدورة التشغيلية الاولي لمدة اسبوع واحد او شهر على الاقل</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q121" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 121</span> <span>فى المشروعات الصناعية و الزراعية قد تصل الدورة التشغيلية الاولي لمدة تتراوح بين ثلاثة وستة شهور</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q122" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 122</span> <span>تتعلق الجوانب المالية الدراسة الجدوى الفنية والهندسية بتقدير تكاليف التشغيل المرتبطة بحجم طاقة يتم تحديده من خلال دراسة الجدوى التسويقية  .</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q123" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 123</span> <span>بالنسبة للتكاليف الثابتة يطلق عليها تكاليف الفترة  حيث لا ترتبط تللك التكاليف فى صورتها الاجمالية بحجم النشاط او الانتاج وانما تربيط بفتر زمنية معينة ; ومن ثم يتحملها المشروع بغض النظر عن حجم لنشاط : مثل ايجار المبانى والمعارض وفى بعض الاحيان ايجار العدد والالات</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q124" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 124</span> <span>لتكاليف التشغيل المتغيرة، فهى تللك التكاليف التي تتعلق بصورة مباشرة بحجم النشاط فترتفع بارتفاعها وتنخفض بانخفاضها مثل تكلفة متسليزمات والمواد الخام وتكليفة المياه والكهرباء</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q125" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 125</span> <span>المرفق العام : هو " كل نشاط تقوم به جهة عامة ويؤدي إلى إشباع حاجة عامة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q126" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 126</span> <span>تحسب الأسعار في التقييم الاجتماعى على أساس الأسعار السوقية كأسعار عوامل الإنتاج .. وأسعار الصرف. بينما في التقييم التجارى تحسب الأسعار الاجتماعية لكي تعبر عن التكلفة الحقيقية للموارد الاقتصادية في المجتمع التي قد تختلف عن الأسعار السوقية لها</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q127" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 127</span> <span>مشروعات القائمة البيضاء وهى المشروعات التي تحتاج ل 60 يوم للموافقة عليها من. الجهات المختصة لما لها من آثار سلبية على البيئة</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q128" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 128</span> <span>تخصيص ميزانية رأسمالية أو استثمارية للمشروعات المملوكة ملكية تامة للدولة إما أن تكون ملحقة بالموازنة العامة للدولة أو مستقلة عنها، أما المشروعات العامة غير المملوكة ملكية تامة للدولة فيتم التعامل معها على نفس الأسس التجارية التي تحكم العمل في المشروع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q129" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 129</span> <span>التقييم التجاري يهتم بالربحية التجارية أما التقييم الاجتماعي فيبحث في مدى مساهمة المشروع في تحقيق الأهداف الاجتماعية مثل زيادة معدل النمو الاقتصادي وزيادة مستوى العمالة, وزيادة الصادرات وتحسين ميزان المدفوعات تحسين توزيع الدخل</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q130" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 130</span> <span>أن إدارة المرفق العام لا تقتصر بالضرورة على الدولة أو أشخاص القانون العام بل قد يقوم بها أشخاص عاديون في القطاع الخاص</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q131" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 131</span> <span>في النظام الراسمالي ،إن سيطرة فكرة الربحية علي أسلوب الإنتاج ، أدي إلي خلق نمط استهلاكي متنام يتلائم مع منتجات هذا الأسلوب تكنولوجيا</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q132" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 132</span> <span>عند خصم التدفقات النقدية للوصول إلى القيمة الحالية الصافية للمشروع في التقييم ا الاجتماعى يستخدم سعر الخصم المعبر عن معدل الفائدة البديل أو المتوسط المرجح لتكلفة التمويل. أما في التقييم التجارى فيستخدم سعر الخصم الاجتماعي الذي يعبر عن التكلفة الحقيقية للموارد المالية من وجهة نظر المجتمع</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q133" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 133</span> <span>وفقا لمعيار رأس مال المشروع العام لا بد أن تمتلك الدولة نسبة من رأس مال المشروع لـتقل عن  51% من جملته</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q134" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 134</span> <span>البحث المكتبى هو من افضل اساليب البحث لانه الخطوة الأولى فى عملية تقييم الاسواق المستهدفة ويمتاز بالسرعة وغير مكلف</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q135" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 135</span> <span>حجم السوق هو ذلك الحجم الفعلي من المنتج موضع الدراسة والتي يتم شراؤها حاليا</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q136" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 136</span> <span>الاسلوب الانتاجي المكثف للعمالة من اساليب الانتاج التي تكون نسبة مشاركة القوى العاملة فيها اكبر من نسبة مشاركة التكنولوجي ( الالات والمعدات )   في العملية الانتاجية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q137" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 137</span> <span>الدراسة البيئية يقصد بها مجموعة من الاختيارات والتقديرات والاساليب التي تحدد ما اذا كان هناك طلب على منتجات المشروع خلال عمره الافتتراضى من عدمه</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q138" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 138</span> <span>السعر الاجتماعي هو السعر الذى يغطى التكلفة مع تحقیق هامش ربح</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q139" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 139</span> <span>المشروع القومى عبارة عن فكرة او اقتراح باستثمار قدر من الموارد الاقتصادية المتاحة في فرصة استثمارية جديدة او قائمة وذلك لتحقيق اكبر عائد اقتصادی</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q140" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 140</span> <span>السعر الاقتصادى هو السعر الذي يكون اما اقل او مساوي للتكلفة دون تحقيق ارباح.</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q141" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 141</span> <span>دراسة الجدوى الاقتصادية : مجموعة من الدراسات المتخصصة تعتبر مخرجات كل مرحلة مدخلات للمرحلة التالية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q142" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 142</span> <span>الاسلوب الانتاجي المكثف لراس المال من اساليب الانتاج التي تكون نسبة مشاكرة القوى المحركة (التقنية ) فيها اكبر من نسبة مشاركة القوى العاملة في العملية الانتاجية</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" id="q143" style="animation-delay: 1s">
+            <div class="question-text"><span class="q-num">س 143</span> <span>البحث الميداني هو اسلوب تجميع بيانات اوليه باستخدام المقابلات واستمارات الاستقصاء وجمع المعلومات من موقع وجودها</span></div>
+            <div class="choices-grid">
+                <div class="choice" onclick="checkAnswer(this, false)">
+                    <span class="icon"></span>
+                    <span>خطأ</span>
+                </div>
+                <div class="choice" onclick="checkAnswer(this, true)">
+                    <span class="icon"></span>
+                    <span>صح</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let totalQuestions = document.querySelectorAll('.question-block').length;
+        let answeredQuestions = 0;
+
+        function updateProgress() {
+            answeredQuestions++;
+            let progress = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function checkAnswer(element, isCorrect) {
+            let choicesGrid = element.parentElement;
+            let choices = choicesGrid.querySelectorAll('.choice');
+            
+            if (element.classList.contains('disabled')) return;
+
+            choices.forEach(choice => {
+                choice.classList.add('disabled');
+            });
+
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                choices.forEach(choice => {
+                    if (choice.getAttribute('onclick').includes('true')) {
+                        choice.classList.add('correct');
+                    }
+                });
+            }
+            
+            updateProgress();
+        }
+
+        // Add smooth scrolling to viewport
+        window.addEventListener('scroll', () => {
+            const blocks = document.querySelectorAll('.question-block');
+            blocks.forEach(block => {
+                const rect = block.getBoundingClientRect();
+                if(rect.top < window.innerHeight && rect.bottom > 0) {
+                    block.style.opacity = '1';
+                    block.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
